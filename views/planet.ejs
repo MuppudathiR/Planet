@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="CSS/planet.css"></style>
+    <!-- <script src="JS/planet.js" defer></script> -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@100..700&family=Gantari:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="container">
+    <%-include('partials/header')%>
+        <div id="mainDiv">
+            <div id="img">
+                <img src="" id="planetImage">
+                <img src="" id="planetImage2">
+
+            </div>
+            <div id="cont">
+                <div>
+                    <h1  id="head"></h1>
+                </div>
+                <div>
+                    <p  id="para"></p>
+                </div>
+                <div id="source">
+                    <p id="sourc">Source :<span> Wikipedia</span></p>
+                </div>
+                <div id="threeBut">
+                    <button class="but" id="overview" onclick='overView("<%= planet %>")'>01<span>    </span>  Overview</button>
+                    <button class="but"id="internal" onclick="internal('<%= planet %>')">02<span>    </span>  Internal</button>
+                    <button class="but" id="surface" onclick="surface('<%= planet %>')">03<span>    </span>  Surface</button>
+                </div>
+            </div>
+        </div>
+    <%-include('partials/footer')%>
+        
+    </div>
+  
+    <script>
+        let myplanet="";
+$(document).ready(()=>{
+    myplanet="<%= planet%>"
+    // $("#")
+    overView(myplanet);
+    // let butCol=colorCheck();
+    // console.log(butCol);
+    // $("#overview").css("background",butCol);
+    
+})
+// $("#overview").on("click",()=>{
+//     let butCol=colorCheck();
+//     console.log(butCol);
+//     $("#overview").css("background",butCol);
+//     $("#internal").css("background","transparent");
+//     $("#surface").css("background","transparent");
+    
+// })
+// $("#internal").on("click",()=>{
+//     let butCol=colorCheck();
+//     console.log(butCol);
+//     $("#internal").css("background",butCol);
+//     $("#surface").css("background","transparent");
+//     $("#overview").css("background","transparent");
+    
+// })
+// $("#surface").on("click",()=>{
+//     let butCol=colorCheck();
+//     console.log(butCol);
+//     $("#surface").css("background",butCol);
+//     $("#internal").css("background","transparent");
+//     $("#overview").css("background","transparent");
+    
+// })
+
+function overView(planetName){
+    
+        DataUpload('<%=planetDetails.title%>','<%=planetDetails.overview%>','<%= planetDetails.RotationTime%>','<%=planetDetails.RevolutionTime%>','<%=planetDetails.Radius%>','<%=planetDetails.Temp%>',`/Images/assets/planet-${planetName}.svg`,'',"overview",'<%= color%>');
+}
+function internal(planetName){
+
+    console.log('<%= planetDetails.overview%>')
+        DataUpload('<%=planetDetails.title%>','<%=planetDetails.internal%>','<%= planetDetails.RotationTime%>','<%=planetDetails.RevolutionTime%>','<%=planetDetails.Radius%>','<%=planetDetails.Temp%>',`/Images/assets/planet-${planetName}-internal.svg`,'',"internal",'<%= color%>');
+}
+function surface(planetName){
+        DataUpload('<%=planetDetails.title%>','<%=planetDetails.surface%>','<%= planetDetails.RotationTime%>','<%=planetDetails.RevolutionTime%>','<%=planetDetails.Radius%>','<%=planetDetails.Temp%>',`/Images/assets/planet-${planetName}.svg`,`/Images/assets/geology-${planetName}.png`,"surface",'<%= color%>');
+}
+function DataUpload(title,des,rot,rev,rad,temp,pic1,pic2,idname,col){
+    console.log("title", title);
+    console.log("des", des);
+    console.log("rot", rot);
+    console.log("rev", rev);
+    console.log("rad", rad);
+    console.log("temp", temp);
+    console.log("pic1", pic1);
+    console.log("pic2", pic2);
+    console.log("idname", idname);
+    console.log("col", col);
+
+
+    document.getElementById('head').innerText=title;
+    document.getElementById('para').innerText=des;
+    document.getElementById('rotTime').innerText=rot;
+    document.getElementById('revTime').innerText=rev;
+    document.getElementById('radius').innerText=rad;
+    document.getElementById('avtemp').innerText=temp;
+    document.getElementById('planetImage').src=pic1;
+    if(pic2==''){
+        document.getElementById('planetImage2').style.display="none";
+    }
+    else{
+        
+        document.getElementById('planetImage2').src=pic2;
+    }
+    document.querySelectorAll('.but').forEach(btn => {
+    btn.style.background = "transparent";
+    });
+   
+    console.log(idname, col);
+    document.getElementById(idname).style.background=col;
+    // document.getElementById(title.toLowerCase()).style.borderBottom="3px solid green";
+}
+    </script>
+</body>
+</html>
